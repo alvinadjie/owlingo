@@ -1,0 +1,26 @@
+{
+  "name": "Belajar Inggris Seru",
+  "short_name": "Belajar Inggris",
+  "description": "Aplikasi belajar bahasa Inggris seru untuk anak-anak dengan materi, kuis mendengar, mencocokkan kata, dan menyusun kalimat.",
+  "start_url": "./belajar-inggris.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff7e6",
+  "theme_color": "#ff8a3d",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
