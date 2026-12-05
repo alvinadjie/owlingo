@@ -83,6 +83,19 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .yt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .yt-tabs button{padding:10px;font-size:15px}
 .yt-tabs button.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.yt-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.yt-list button{padding:8px 6px;font-size:13px;border-radius:12px}
+.yt-list button.active{border-color:var(--pri);background:#ffe9d4;color:#2b2b3a;font-weight:700}
+.fc-wrap{overflow:hidden;padding:4px 0 8px;touch-action:pan-y}
+.fc{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 6px 0 var(--line);cursor:pointer;user-select:none;transition:transform .22s ease,opacity .22s ease}
+.fc-art{width:130px;height:130px;margin:0 auto 14px;display:grid;place-items:center;background:var(--bg);border-radius:24px}
+.fc-art svg{width:106px;height:106px}
+.fc-en{font-size:32px;font-weight:800;margin:4px 0 6px}
+.fc-id{font-size:18px;color:var(--mut);margin-bottom:14px}
+.fc-hint{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--pri);font-weight:700}
+.fc-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px}
+.fc-nav button{font-size:18px;padding:12px}
+.fc-nav .fc-spk{background:var(--pri);border-color:var(--pri);color:#fff;min-width:64px;font-size:22px}
 .install-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
 @keyframes m-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes m-jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-12px) scale(1.08)}70%{transform:translateY(2px) scale(.96)}100%{transform:translateY(0) scale(1)}}
@@ -94,33 +107,51 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const TOPICS=[
-{id:'intro',name:'Perkenalan',ic:'👋',yt:'fN1Cyr0ZK9M',ytTitle:'Hello Hello! (Lagu Perkenalan)',yt2:'xb3za6PAXQE',yt2Title:'Good Afternoon, Nice to Meet You (Materi)',items:[
+{id:'intro',name:'Perkenalan',ic:'👋',
+yt:[{id:'fN1Cyr0ZK9M',t:'Hello Hello! (Super Simple)'},{id:'hMl7k1UYtk0',t:"What's Your Name? (Noodle & Pals)"},{id:'gghDRJVxFxU',t:'Hello Song (Singing Walrus)'}],
+yt2:[{id:'xb3za6PAXQE',t:'Good Morning, How Are You?'},{id:'gVIFEVLzP4o',t:'The Greetings Song (Maple Leaf)'},{id:'Fw0rdSHzWFY',t:'Greetings Vocab (English Singsing)'}],
+items:[
 {en:'Hi',id:'Hai'},{en:'name',id:'nama'},{en:'my name',id:'namaku'},{en:'your name',id:'namamu'},{en:'I',id:'aku'},{en:'you',id:'kamu'},{en:'age',id:'umur'},{en:'years old',id:'tahun (umur)'},{en:'friend',id:'teman'},{en:'fine',id:'baik'},{en:'How are you',id:'Apa kabar'},{en:'Nice to meet you',id:'Senang bertemu denganmu'},{en:'Please',id:'Tolong / silakan'},{en:'Good afternoon',id:'Selamat siang'},
 {en:'Hello',id:'Halo',e:'👋'},{en:'Good morning',id:'Selamat pagi',e:'🌅'},{en:'Good night',id:'Selamat malam',e:'🌙'},
 {en:'Thank you',id:'Terima kasih',e:'🙏'},{en:'Sorry',id:'Maaf',e:'😢'},{en:'Goodbye',id:'Sampai jumpa',e:'🚪'}],
 sent:[{en:'What is your name',id:'Siapa namamu'},{en:'Nice to meet you',id:'Senang bertemu denganmu'},{en:'My name is Budi',id:'Namaku Budi'},{en:'I am seven years old',id:'Umurku tujuh tahun'},{en:'How are you',id:'Apa kabar'},{en:'I am fine',id:'Aku baik-baik saja'}]},
-{id:'family',name:'Keluarga',ic:'👨‍👩‍👧',yt:'yDua9ms9_eg',ytTitle:'The People In My Family (Lagu)',yt2:'FHaObkHEkHQ',yt2Title:'Meet My Family! (Materi)',items:[
+{id:'family',name:'Keluarga',ic:'👨‍👩‍👧',
+yt:[{id:'yDua9ms9_eg',t:'The People In My Family'},{id:'f_olHFhv7NE',t:'Finger Family (Maple Leaf)'},{id:'ecm9HEFcfdQ',t:'The Family Tree (Super Simple)'}],
+yt2:[{id:'FHaObkHEkHQ',t:'Meet My Family! (English Singsing)'},{id:'3wdM1Rx0HdI',t:'Family Tree (Smile and Learn)'},{id:'24GWC1dDyUM',t:'Family Members (Fun Kids English)'}],
+items:[
 {en:'mother',id:'ibu',e:'👩'},{en:'father',id:'ayah',e:'👨'},{en:'sister',id:'kakak/adik perempuan',e:'👧'},
 {en:'brother',id:'kakak/adik laki-laki',e:'👦'},{en:'grandma',id:'nenek',e:'👵'},{en:'grandpa',id:'kakek',e:'👴'},{en:'baby',id:'bayi',e:'👶'}],
 sent:[{en:'This is my mother',id:'Ini ibuku'},{en:'I love my family',id:'Aku sayang keluargaku'},{en:'He is my father',id:'Dia ayahku'},{en:'She is my sister',id:'Dia kakak perempuanku'}]},
-{id:'color',name:'Warna & Angka',ic:'🎨',yt:'aMTIm-D1l54',ytTitle:'Lagu Warna & Angka',yt2:'ybt2jhCQ3lA',yt2Title:'Color Kids Vocab (Materi)',items:[
+{id:'color',name:'Warna & Angka',ic:'🎨',
+yt:[{id:'aMTIm-D1l54',t:'Red Yellow Green Blue'},{id:'8W0CjcgBxOg',t:'Number Song 1-10 (English Singsing)'},{id:'fPCEbQPTm3Q',t:'Learn the Colors (Smile and Learn)'}],
+yt2:[{id:'ybt2jhCQ3lA',t:'Color Vocab (English Singsing)'},{id:'RG6exnm6dIE',t:'Learn Numbers (Super Simple Play)'},{id:'qi3axJ9POnw',t:'Colors Flashcards (Maple Leaf)'}],
+items:[
 {en:'red',id:'merah',e:'🔴'},{en:'blue',id:'biru',e:'🔵'},{en:'green',id:'hijau',e:'🟢'},{en:'yellow',id:'kuning',e:'🟡'},
 {en:'one',id:'satu',e:'1️⃣'},{en:'two',id:'dua',e:'2️⃣'},{en:'three',id:'tiga',e:'3️⃣'},{en:'four',id:'empat',e:'4️⃣'},{en:'five',id:'lima',e:'5️⃣'}],
 sent:[{en:'I see a red ball',id:'Aku melihat bola merah'},{en:'I have two cats',id:'Aku punya dua kucing'},{en:'The sky is blue',id:'Langit berwarna biru'},{en:'I like green apples',id:'Aku suka apel hijau'}]},
-{id:'food',name:'Makanan',ic:'🍔',yt:'frN3nvhIHUk',ytTitle:'Do You Like Broccoli Ice Cream? (Lagu)',yt2:'vV95t15sWpE',yt2Title:'Supermarket Foods (Materi)',items:[
+{id:'food',name:'Makanan',ic:'🍔',
+yt:[{id:'frN3nvhIHUk',t:'Broccoli Ice Cream? (Super Simple)'},{id:'ykTR0uFGwE0',t:'Are You Hungry? (Super Simple)'},{id:'WYBlxbClBZ4',t:"I'm Hungry! (Maple Leaf)"}],
+yt2:[{id:'S2hX3N7mHYk',t:'Fruits & Vegetables (English Singsing)'},{id:'4uuGYHfnVRE',t:'World Food Vocab (English Singsing)'},{id:'HAinuR8WfXA',t:'Foods Vocabulary (Fun Kids English)'}],
+items:[
 {en:'apple',id:'apel'},{en:'bread',id:'roti'},{en:'milk',id:'susu'},{en:'rice',id:'nasi'},
 {en:'egg',id:'telur'},{en:'banana',id:'pisang'},{en:'cake',id:'kue'},{en:'water',id:'air'}],
 sent:[{en:'I like apples',id:'Aku suka apel'},{en:'I drink milk',id:'Aku minum susu'},{en:'This bread is good',id:'Roti ini enak'},{en:'I eat rice and egg',id:'Aku makan nasi dan telur'}]},
-{id:'school',name:'Benda di Sekolah',ic:'🎒',yt:'BwBTozQisb4',ytTitle:'School Supplies Song (Lagu)',yt2:'cZONm5F5SBs',yt2Title:'School Vocabulary for Kids (Materi)',items:[
+{id:'school',name:'Benda di Sekolah',ic:'🎒',
+yt:[{id:'BwBTozQisb4',t:'School Supplies Song (Fun Kids)'},{id:'dbklZrO5H78',t:'Do You Have A Crayon?'},{id:'0DqkEfKXT5Y',t:'Mr. Blackboard Song'}],
+yt2:[{id:'AS5nhKzaOqo',t:'School Supplies (English Singsing)'},{id:'2i4CbCINjWA',t:'Welcome to School! (English Singsing)'},{id:'5gPpoCmjIoA',t:'School Supplies (Fun Kids English)'}],
+items:[
 {en:'book',id:'buku'},{en:'pencil',id:'pensil'},{en:'bag',id:'tas'},{en:'ruler',id:'penggaris'},
 {en:'eraser',id:'penghapus'},{en:'desk',id:'meja belajar'},{en:'chair',id:'kursi'},{en:'board',id:'papan tulis'}],
 sent:[{en:'This is my book',id:'Ini bukuku'},{en:'I have a blue bag',id:'Aku punya tas biru'},{en:'Put the pencil on the desk',id:'Taruh pensil di atas meja'},{en:'Sit on the chair',id:'Duduk di kursi'}]},
-{id:'playground',name:'Taman Bermain',ic:'🛝',yt:'_cBmnRsh8Hw',ytTitle:'Playground Song (Lagu)',yt2:'EMQC0GaP3hU',yt2Title:'Playground Vocabulary (Materi)',items:[
+{id:'playground',name:'Taman Bermain',ic:'🛝',
+yt:[{id:'uUtmSVNY3BM',t:'At the Playground (Kids Joy Tv)'},{id:'KTOwPz-zMWY',t:'Yes Yes Playground (CoComelon)'},{id:'BIgQ0UQIkqo',t:'Peekaboo Playground (Super Simple)'}],
+yt2:[{id:'EMQC0GaP3hU',t:'Playground Vocab (English Singsing)'},{id:'dQsDDD5W8yc',t:'Park Flashcards (Maple Leaf)'},{id:'G3C426qfzsM',t:'The Playground (ELF Learning)'}],
+items:[
 {en:'swing',id:'ayunan'},{en:'slide',id:'perosotan'},{en:'seesaw',id:'jungkat-jungkit'},{en:'ball',id:'bola'},
 {en:'bike',id:'sepeda'},{en:'kite',id:'layang-layang'},{en:'sandbox',id:'bak pasir'},{en:'bench',id:'bangku taman'}],
 sent:[{en:'I play on the swing',id:'Aku bermain ayunan'},{en:'The slide is fun',id:'Perosotan ini seru'},{en:'I kick the ball',id:'Aku menendang bola'},{en:'Let us fly a kite',id:'Ayo bermain layang-layang'}]}
 ];
-const MODES=[{id:'learn',name:'Materi',ic:'📖',d:'Pelajari kata & kalimat dulu'},{id:'video',name:'Video Lagu & Materi',ic:'🎬',d:'Tonton video lagu & materi sesuai topik'},{id:'clip',name:'Clip',ic:'🎞️',d:'Lihat contoh klip video di Yarn'},{id:'picture',name:'Tebak Gambar',ic:'🖼️',d:'Lihat gambarnya, pilih kata Inggrisnya'},{id:'listen',name:'Dengar & Pilih',ic:'🔊',d:'Dengar kata, pilih artinya'},{id:'match',name:'Cocokkan',ic:'🧩',d:'Pasangkan kata Inggris dengan artinya'},{id:'build',name:'Susun Kalimat',ic:'🧱',d:'Urutkan kata jadi kalimat'}];
+const MODES=[{id:'learn',name:'Materi',ic:'📖',d:'Pelajari kata & kalimat dulu'},{id:'cards',name:'Kartu Kata',ic:'🃏',d:'Satu kartu per halaman, geser & dengar suara'},{id:'video',name:'Video Lagu & Materi',ic:'🎬',d:'Tonton video lagu & materi sesuai topik'},{id:'clip',name:'Clip',ic:'🎞️',d:'Lihat contoh klip video di PlayPhrase'},{id:'picture',name:'Tebak Gambar',ic:'🖼️',d:'Lihat gambarnya, pilih kata Inggrisnya'},{id:'listen',name:'Dengar & Pilih',ic:'🔊',d:'Dengar kata, pilih artinya'},{id:'match',name:'Cocokkan',ic:'🧩',d:'Pasangkan kata Inggris dengan artinya'},{id:'build',name:'Susun Kalimat',ic:'🧱',d:'Urutkan kata jadi kalimat'}];
 const $=document.getElementById('app');
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('eng_stars')||'{}')}catch(e){}
@@ -136,7 +167,7 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const btn=document.getElementById('install-btn');if(btn)btn.style.display='flex'});
 function home(){
  $.innerHTML='<h1>Belajar Inggris Seru 🌟</h1><p class="sub">Pilih topik</p>'+TOPICS.map((t,i)=>{
-  const tot=MODES.reduce((s,m)=>s+best(t.id,m.id),0),maxS=MODES.filter(m=>!['learn','video','clip'].includes(m.id)).length*3;
+  const tot=MODES.reduce((s,m)=>s+best(t.id,m.id),0),maxS=MODES.filter(m=>!['learn','cards','video','clip'].includes(m.id)).length*3;
   return `<button class="big" data-i="${i}"><span class="ic">${t.ic}</span><span>${t.name}<small>${t.items.length} kata, ${t.sent.length} kalimat</small></span><span class="stars">${tot}/${maxS} ⭐</span></button>`}).join('')+
   `<button id="install-btn" class="install-btn" style="display:${deferredPrompt?'flex':'none'}">📲 Pasang Aplikasi (Offline)</button>`;
  $.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>modes(TOPICS[b.dataset.i]));
@@ -145,7 +176,7 @@ function home(){
 }
 function modes(t){
  $.innerHTML=`<div class="bar"><button id="bk">←</button><b>${t.ic} ${t.name}</b><span style="width:48px"></span></div>`+MODES.map(m=>
-  `<button class="big" data-m="${m.id}"><span class="ic">${m.ic}</span><span>${m.name}<small>${m.d}</small></span><span class="stars">${['learn','video','clip'].includes(m.id)?'':stars(best(t.id,m.id))}</span></button>`).join('');
+  `<button class="big" data-m="${m.id}"><span class="ic">${m.ic}</span><span>${m.name}<small>${m.d}</small></span><span class="stars">${['learn','cards','video','clip'].includes(m.id)?'':stars(best(t.id,m.id))}</span></button>`).join('');
  document.getElementById('bk').onclick=home;
  $.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(t,b.dataset.m));
 }
@@ -200,7 +231,7 @@ function finish(t,m,good,total){
  <button class="big" id="again" style="justify-content:center">🔁 Main lagi</button><button class="big" id="menu" style="justify-content:center">📚 Menu topik</button></div>`;
  document.getElementById('again').onclick=()=>play(t,m);document.getElementById('menu').onclick=()=>modes(t);
 }
-function play(t,m){({learn,video,clip,picture,listen,match,build})[m](t)}
+function play(t,m){({learn,cards,video,clip,picture,listen,match,build})[m](t)}
 
 const PICS={
  apple:'<path d="M50 32c-16-6-29 6-27 25 2 17 13 27 27 23 14 4 25-6 27-23 2-19-11-31-27-25z" fill="#e5484d"/><path d="M50 30c0-9 4-14 9-17" stroke="#78350f" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="61" cy="21" rx="9" ry="5" transform="rotate(-22 61 21)" fill="#3cb371"/><ellipse cx="38" cy="46" rx="4.5" ry="9" transform="rotate(-12 38 46)" fill="#fca5a5" opacity=".7"/>',
@@ -270,25 +301,59 @@ async function picture(t){
  }
  finish(t,'picture',good,qs.length);
 }
+function cards(t){
+ let i=0,sx=0,dx=0,drag=false;
+ const list=t.items;
+ const go=d=>{i=(i+d+list.length)%list.length;draw(true)};
+ const onKey=e=>{
+  if(!document.getElementById('fc-card')){removeEventListener('keydown',onKey);return}
+  if(e.key==='ArrowRight')go(1);
+  else if(e.key==='ArrowLeft')go(-1);
+  else if(e.key===' '){e.preventDefault();speak(list[i].en)}
+ };
+ addEventListener('keydown',onKey);
+ const draw=(autoSpeak=false)=>{
+  const x=list[i],art=PICS[x.en]?picSVG(x):`<span style="font-size:60px">${x.e||'🔊'}</span>`;
+  $.innerHTML=`<div class="bar"><button id="bk">←</button><b>🃏 Kartu: ${t.name}</b><span style="min-width:48px;text-align:right;font-size:14px;color:var(--mut)">${i+1}/${list.length}</span></div><div class="prog"><i style="width:${(i+1)/list.length*100}%"></i></div><div class="fc-wrap"><div class="fc" id="fc-card"><div class="fc-art">${art}</div><div class="fc-en">${x.en}</div><div class="fc-id">${x.id}</div><div class="fc-hint">🔊 Ketuk kartu untuk dengar</div></div></div><div class="fc-nav"><button id="fc-prev">⬅️ Geser</button><button class="fc-spk" id="fc-spk">🔊</button><button id="fc-next">Geser ➡️</button></div><p class="sub" style="margin-top:12px">Geser kartu ke kiri atau kanan untuk ganti kata</p>`;
+  document.getElementById('bk').onclick=()=>{removeEventListener('keydown',onKey);modes(t)};
+  document.getElementById('fc-prev').onclick=()=>go(-1);
+  document.getElementById('fc-next').onclick=()=>go(1);
+  document.getElementById('fc-spk').onclick=()=>speak(x.en);
+  const c=document.getElementById('fc-card');
+  c.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;drag=true;c.style.transition='none'});
+  c.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;c.style.transform=`translateX(${dx}px) rotate(${dx*.03}deg)`});
+  const end=()=>{
+   if(!drag)return;drag=false;c.style.transition='transform .22s ease';
+   if(dx<-45){go(1)}
+   else if(dx>45){go(-1)}
+   else{c.style.transform='';if(Math.abs(dx)<10)speak(x.en)}
+  };
+  c.addEventListener('pointerup',end);
+  c.addEventListener('pointercancel',()=>{drag=false;c.style.transition='transform .22s ease';c.style.transform=''});
+  if(autoSpeak)speak(x.en);
+ };
+ draw(true);
+}
 function clip(t){
- const go=q=>window.open('https://getyarn.io/yarn-find?text='+encodeURIComponent(q),'_blank','noopener');
- $.innerHTML=`<div class="bar"><button id="bk">←</button><b>🎞️ Clip: ${t.name}</b><span style="width:48px"></span></div><p class="q">Ketuk kalimat atau kata untuk lihat klip di Yarn</p><p class="q" style="margin-top:8px">Kalimat</p>${t.sent.map((x,i)=>`<button class="big" data-cs="${i}"><span class="ic">🎞️</span><span>${x.en}<small>${x.id}</small></span></button>`).join('')}<p class="q" style="margin-top:18px">Kata</p><div class="grid">${t.items.map((x,i)=>`<button class="card" data-cw="${i}"><span>${x.en}</span><small>${x.id}</small></button>`).join('')}</div>`;
+ const go=q=>window.open('https://www.playphrase.me/#/clip-search?language=en&q='+encodeURIComponent(q).replace(/%20/g,'+')+'&filters=%7B%22genre%22%3A%5B%22Animation%22%5D%7D','_blank','noopener');
+ $.innerHTML=`<div class="bar"><button id="bk">←</button><b>🎞️ Clip: ${t.name}</b><span style="width:48px"></span></div><p class="q">Ketuk kalimat atau kata untuk lihat klip di PlayPhrase</p><p class="q" style="margin-top:8px">Kalimat</p>${t.sent.map((x,i)=>`<button class="big" data-cs="${i}"><span class="ic">🎞️</span><span>${x.en}<small>${x.id}</small></span></button>`).join('')}<p class="q" style="margin-top:18px">Kata</p><div class="grid">${t.items.map((x,i)=>`<button class="card" data-cw="${i}"><span>${x.en}</span><small>${x.id}</small></button>`).join('')}</div>`;
  document.getElementById('bk').onclick=()=>modes(t);
  $.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>go(t.sent[b.dataset.cs].en));
  $.querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>go(t.items[b.dataset.cw].en));
 }
 function video(t){
- const vids=[{id:t.yt,title:t.ytTitle||t.name,label:'🎵 1. Video Lagu'},{id:t.yt2,title:t.yt2Title||t.name,label:'📘 2. Video Materi'}];
- let idx=0;
+ const cats=[{list:t.yt,label:'🎵 Video Lagu'},{list:t.yt2,label:'📘 Video Materi'}];
+ let cat=0,vi=0;
  const isFile=location.protocol==='file:';
  const draw=()=>{
-  const v=vids[idx];
+  const v=cats[cat].list[vi];
   const src=`https://www.youtube.com/embed/${v.id}?rel=0&playsinline=1${!isFile?'&origin='+encodeURIComponent(location.origin):''}`;
-  $.innerHTML=`<div class="bar"><button id="bk">←</button><b>🎬 Video: ${t.name}</b><span style="width:48px"></span></div><div class="yt-tabs">${vids.map((x,i)=>`<button class="${i===idx?'active':''}" data-vt="${i}">${x.label}</button>`).join('')}</div><p class="q">${v.title}</p>${isFile
-   ?`<div class="yt-wrap" id="yt-thumb" style="cursor:pointer"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35)"><span style="font-size:56px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))">▶️</span></div></div><p class="sub">Embed YouTube tidak didukung jika file dibuka langsung (<code>file://</code>). Jalankan via <code>localhost</code>/HTTPS atau ketuk video untuk buka di YouTube.</p>`
-   :`<div class="yt-wrap"><iframe src="${src}" title="${v.title}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="sub">Butuh koneksi internet untuk memutar video YouTube.</p>`}<button class="big" id="yt-open" style="justify-content:center">▶️ Buka di YouTube</button>`;
+  $.innerHTML=`<div class="bar"><button id="bk">←</button><b>🎬 Video: ${t.name}</b><span style="width:48px"></span></div><div class="yt-tabs">${cats.map((c,i)=>`<button class="${i===cat?'active':''}" data-cat="${i}">${c.label}</button>`).join('')}</div><div class="yt-list">${cats[cat].list.map((x,i)=>`<button class="${i===vi?'active':''}" data-vi="${i}">Video ${i+1}</button>`).join('')}</div><p class="q">${v.t}</p>${isFile
+   ?`<div class="yt-wrap" id="yt-thumb" style="cursor:pointer"><img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.t}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35)"><span style="font-size:56px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))">▶️</span></div></div><p class="sub">Embed YouTube tidak didukung jika file dibuka langsung (<code>file://</code>). Jalankan via <code>localhost</code>/HTTPS atau ketuk video untuk buka di YouTube.</p>`
+   :`<div class="yt-wrap"><iframe src="${src}" title="${v.t}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="sub">Butuh koneksi internet untuk memutar video YouTube.</p>`}<button class="big" id="yt-open" style="justify-content:center">▶️ Buka di YouTube</button>`;
   document.getElementById('bk').onclick=()=>modes(t);
-  $.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{idx=+b.dataset.vt;draw()});
+  $.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=+b.dataset.cat;vi=0;draw()});
+  $.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vi=+b.dataset.vi;draw()});
   const openYt=()=>window.open('https://www.youtube.com/watch?v='+v.id,'_blank','noopener');
   document.getElementById('yt-open').onclick=openYt;
   const th=document.getElementById('yt-thumb');if(th)th.onclick=openYt;
