@@ -158,7 +158,7 @@ let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('eng_stars')||'{}')}catch(e
 const save=()=>{try{localStorage.setItem('eng_stars',JSON.stringify(SAVE))}catch(e){}};
 const stars=n=>'⭐'.repeat(n)+'☆'.repeat(3-n);
 const best=(t,m)=>SAVE[t+'_'+m]||0;
-function speak(t){try{const s=speechSynthesis;s.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=s.getVoices().find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;s.resume();s.speak(u)},80)}catch(e){}}
+function speak(t){try{const s=speechSynthesis,txt=t==='I'?'I.':t,go=()=>{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;const vs=s.getVoices(),v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;s.speak(u)};if(s.speaking||s.pending){s.cancel();setTimeout(go,50)}else go()}catch(e){}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const okSfx=new Audio('./correct.mp3');okSfx.preload='auto';
 function playOk(){try{okSfx.currentTime=0;okSfx.play().catch(()=>{})}catch(e){}}
