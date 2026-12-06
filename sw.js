@@ -1,4 +1,4 @@
-const CACHE_NAME = 'belajar-inggris-v24';
+const CACHE_NAME = 'belajar-inggris-v25';
 const LOCAL_ASSETS = [
   './',
   './belajar-inggris.html',
